@@ -1,0 +1,67 @@
+{
+  "corners": [
+    {
+      "label": "tt, 27 \u00b0C, 1.80 V",
+      "gain_db": 69.75,
+      "ugb_mhz": 23.05,
+      "pm_deg": 31.6,
+      "pwr_uw": 230.3
+    },
+    {
+      "label": "ff, -20 \u00b0C, 1.80 V",
+      "gain_db": 66.48,
+      "ugb_mhz": 25.41,
+      "pm_deg": 33.0,
+      "pwr_uw": 227.8
+    },
+    {
+      "label": "ss, 85 \u00b0C, 1.80 V",
+      "gain_db": 70.0,
+      "ugb_mhz": 20.19,
+      "pm_deg": 31.5,
+      "pwr_uw": 231.1
+    },
+    {
+      "label": "sf, 27 \u00b0C, 1.80 V",
+      "gain_db": 75.78,
+      "ugb_mhz": 24.27,
+      "pm_deg": 27.6,
+      "pwr_uw": 235.4
+    },
+    {
+      "label": "fs, 27 \u00b0C, 1.80 V",
+      "gain_db": 63.21,
+      "ugb_mhz": 21.19,
+      "pm_deg": 36.8,
+      "pwr_uw": 225.3
+    },
+    {
+      "label": "ff, -20 \u00b0C, 1.98 V",
+      "gain_db": 73.56,
+      "ugb_mhz": 26.67,
+      "pm_deg": 31.2,
+      "pwr_uw": 255.0
+    },
+    {
+      "label": "ss, 85 \u00b0C, 1.62 V",
+      "gain_db": 51.31,
+      "ugb_mhz": 15.52,
+      "pm_deg": 44.3,
+      "pwr_uw": 192.4
+    },
+    {
+      "label": "tt, 85 \u00b0C, 1.80 V",
+      "gain_db": 71.1,
+      "ugb_mhz": 21.02,
+      "pm_deg": 31.5,
+      "pwr_uw": 232.4
+    }
+  ],
+  "transient": {
+    "slew_rate_vus": 18.5
+  },
+  "noise_cmrr": {
+    "cmrr_db": 69.8,
+    "input_noise_nv_rtHz": 42.3
+  }
+}

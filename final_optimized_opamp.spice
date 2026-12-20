@@ -1,0 +1,41 @@
+* AI-Optimized Two-Stage Miller Op-Amp (SkyWater 130nm)
+.lib "/home/ttuser/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+
+Vdd vdd 0 1.8
+Vss vss 0 0
+Vcm vcm 0 0.9
+Idc vdd nbias 20.0u
+
+Vin_p inp vcm dc 0 ac 0.5
+Vin_n inn vcm dc 0 ac -0.5
+
+* Bias Mirror
+XMbias nbias nbias vss vss sky130_fd_pr__nfet_01v8 L=1.25 W=10.0 nf=2
+XMtail ntail nbias vss vss sky130_fd_pr__nfet_01v8 L=1.25 W=20.0 nf=4
+
+* Stage 1: Differential Pair & Active Load
+XM1 n1 inp ntail vss sky130_fd_pr__nfet_01v8 L=1.0 W=20.0 nf=4
+XM2 n2 inn ntail vss sky130_fd_pr__nfet_01v8 L=1.0 W=20.0 nf=4
+XM3 n1 n1 vdd vdd sky130_fd_pr__pfet_01v8 L=1.25 W=18.3 nf=4
+XM4 n2 n1 vdd vdd sky130_fd_pr__pfet_01v8 L=1.25 W=18.3 nf=4
+
+* Stage 2: Common-Source Gain Stage
+XM5 out n2 vdd vdd sky130_fd_pr__pfet_01v8 L=1.0 W=55.8 nf=8
+XM6 out nbias vss vss sky130_fd_pr__nfet_01v8 L=1.25 W=37.6 nf=8
+
+* Miller Compensation & Load
+Cc n2 out 2.0p
+Cload out vss 2p
+
+.control
+  op
+  let pwr_uw = -1.8 * i(vdd) * 1e6
+  print pwr_uw
+  ac dec 50 1 1G
+  meas ac dc_gain MAX vdb(out)
+  meas ac ugb WHEN vdb(out)=0
+  meas ac phase_rad FIND vp(out) WHEN vdb(out)=0
+  let phase_margin = 180 + (phase_rad * 180 / 3.14159265)
+  print dc_gain ugb phase_margin
+.endc
+.end
