@@ -1,6 +1,6 @@
 
 # AI-Optimized Two-Stage CMOS Operational Amplifier (`sky130A`)
-
+Live Interactive 3D Showcase: https://deekshithadream.github.io/ai-cmos-opamp/
 
 
 Autonomous closed-loop analog IC sizing, `ngspice-44` BSIM4 verification, and GDSII layout generation (`71.0 x 34.0 um`) on the Google SkyWater 130nm PDK.
